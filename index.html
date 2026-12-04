@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160b12">
+    <meta name="description"
+        content="Sheila Mae Antonio — Full Stack Developer building thoughtful digital experiences.">
+    <title>Sheila Mae Antonio | Full Stack Developer</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#100b0f',
+                        wine: '#210e19',
+                        wine2: '#321522',
+                        blush: '#e99591',
+                        cream: '#e8ddd4',
+                        muted: '#a99da2'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap"
+        rel="stylesheet">
+
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            background: #100b0f;
+            color: #eee5e1;
+            font-family: 'DM Sans', Arial, sans-serif;
+        }
+
+        ::selection {
+            background: #e99591;
+            color: #210e19;
+        }
+
+        .display-type {
+            font-family: Impact, 'Arial Narrow', sans-serif;
+            letter-spacing: -.055em;
+        }
+
+        .eyebrow {
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+
+        /* NAVIGATION */
+
+        .nav-link {
+            position: relative;
+            transition: color .28s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 1px;
+            background: #e99591;
+            transition: width .3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            color: #e99591;
+        }
+
+        .nav-link:hover::after,
+        .nav-link:focus-visible::after {
+            width: 100%;
+        }
+
+        .button-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .7rem;
+            border: 1px solid rgba(238, 229, 225, .28);
+            color: #eee5e1;
+            padding: 13px 18px;
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            transition: all .28s ease;
+        }
+
+        .button-outline:hover {
+            transform: translateY(-3px);
+            border-color: #e99591;
+            color: #e99591;
+            background: rgba(233, 149, 145, .06);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 760px;
+            height: min(920px, 100svh);
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 48%,
+                    #492034 0%,
+                    #2b1421 38%,
+                    #1a0d15 75%);
+        }
+
+        .hero-word {
+            position: absolute;
+            z-index: 1;
+            top: 12%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            white-space: nowrap;
+            color: #e99591;
+            font-size: clamp(5.5rem, 18.3vw, 17rem);
+            line-height: .78;
+        }
+
+        .hero-person {
+            position: absolute;
+            z-index: 2;
+            left: 50%;
+            bottom: 0;
+            width: min(39vw, 440px);
+            min-width: 260px;
+            height: 72%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-person img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center bottom;
+            filter: drop-shadow(0 16px 35px rgba(0, 0, 0, .24));
+        }
+
+        .portrait-fallback {
+            width: 78%;
+            height: 82%;
+            border-radius: 48% 48% 0 0;
+            background: linear-gradient(145deg, #d7b4a8, #8f5b61 58%, #422333);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #321522;
+            font-size: 12px;
+            letter-spacing: .15em;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .hero-tagline {
+            position: absolute;
+            z-index: 3;
+            left: 5.5%;
+            bottom: 19%;
+            max-width: 185px;
+            font: italic 24px/1.1 'Playfair Display', Georgia, serif;
+            color: #e9c9c3;
+        }
+
+        .hero-bio {
+            position: absolute;
+            z-index: 3;
+            right: 5.5%;
+            bottom: 13%;
+            width: 190px;
+            color: #d4c4c6;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .hero-bio strong {
+            display: block;
+            color: #f2d8d3;
+            font-size: 12px;
+            letter-spacing: .13em;
+            margin-bottom: 10px;
+        }
+
+        .hero-bottomline {
+            position: absolute;
+            z-index: 4;
+            left: 5.5%;
+            right: 5.5%;
+            bottom: 34px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(238, 229, 225, .55);
+            font-size: 9px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section-shell {
+            width: min(1180px, 89%);
+            margin: 0 auto;
+        }
+
+        .section-kicker {
+            color: #e99591;
+        }
+
+        .intro-section {
+            padding: 150px 0 160px;
+        }
+
+        .intro-copy {
+            max-width: 790px;
+            margin-left: auto;
+            font-size: clamp(1.7rem, 4.3vw, 3.5rem);
+            line-height: 1.18;
+            letter-spacing: -.045em;
+        }
+
+        .intro-copy em {
+            color: #e99591;
+            font-style: normal;
+        }
+
+        .intro-note {
+            max-width: 480px;
+            margin: 30px 0 0 auto;
+            color: #a99da2;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .section-title {
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: .95;
+            letter-spacing: -.065em;
+        }
+
+        /* SKILLS */
+
+        .skills-section {
+            padding: 105px 0 145px;
+            border-top: 1px solid rgba(238, 229, 225, .1);
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            padding: 25px 0;
+            border-top: 1px solid rgba(238, 229, 225, .13);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-pill {
+            border: 1px solid rgba(238, 229, 225, .18);
+            padding: 10px 14px;
+            color: #d6c9cb;
+            font-size: 12px;
+            transition: all .25s ease;
+        }
+
+        .skill-pill:hover {
+            color: #210e19;
+            background: #e99591;
+            border-color: #e99591;
+            transform: translateY(-2px);
+        }
+
+        /* PROJECTS */
+        .projects-section { padding: 100px 0 150px; border-top: 1px solid rgba(238, 229, 225, .1); }
+        .project-card {
+            display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); min-height: 330px;
+            overflow: hidden; border: 1px solid rgba(238, 229, 225, .14); border-radius: 18px;
+            background: linear-gradient(115deg, #1c1118, #171014);
+            transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+        }
+        .project-card:nth-child(even) .project-visual { order: 2; }
+        .project-card:hover { transform: translateY(-4px); border-color: rgba(233, 149, 145, .6); box-shadow: 0 24px 55px rgba(0, 0, 0, .24); }
+        .project-visual { min-height: 300px; overflow: hidden; background: #2b1822; }
+        .project-image {
+            display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: top center;
+            transition: transform .65s cubic-bezier(.2, .7, .2, 1);
+        }
+        .project-card:hover .project-image { transform: scale(1.035); }
+        .project-meta { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 4vw, 46px); }
+        .project-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px;
+            color: #e99591; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; transition: gap .25s ease;
+        }
+        .project-link:hover { gap: 14px; }
+
+        /* CONTACT */
+        .contact-section { background: #e99591; color: #210e19; padding: 105px 0 70px; }
+        .contact-title { max-width: 950px; font-size: clamp(3rem, 8vw, 7.5rem); line-height: .93; letter-spacing: -.075em; }
+        .contact-title em { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+        .social-link {
+            display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(33, 14, 25, .35);
+            padding: 10px 0; font-size: 11px; transition: opacity .25s ease, border-color .25s ease;
+        }
+        .social-link:hover { opacity: .65; border-color: #210e19; }
+
+        @media (max-width:700px) {
+            .project-card { grid-template-columns: 1fr; min-height: 0; }
+            .project-card:nth-child(even) .project-visual { order: 0; }
+            .project-visual { aspect-ratio: 1.55; min-height: 0; }
+            .project-image { min-height: 0; }
+            .project-meta { padding: 22px; }
+        }
+        /* SCROLL REVEAL */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .75s ease,
+                transform .75s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: .12s;
+        }
+
+        .delay-2 {
+            transition-delay: .22s;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width:700px) {
+            .hero {
+                min-height: 720px;
+                height: 88svh;
+                max-height: 900px;
+            }
+
+            .hero-word {
+                top: 17%;
+                font-size: 19vw;
+            }
+
+            .hero-person {
+                width: 76vw;
+                min-width: 0;
+                height: 58%;
+            }
+
+            .hero-tagline {
+                left: 6%;
+                bottom: 17%;
+                max-width: 125px;
+                font-size: 19px;
+            }
+
+            .hero-bio {
+                right: 6%;
+                bottom: 10%;
+                width: 125px;
+                font-size: 9px;
+            }
+
+            .hero-bottomline {
+                bottom: 18px;
+                font-size: 8px;
+            }
+
+            .intro-section {
+                padding: 105px 0 110px;
+            }
+
+            .intro-copy,
+            .intro-note {
+                margin-left: 0;
+            }
+
+            .skill-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .skills-section,
+            .projects-section {
+                padding: 85px 0 100px;
+            }
+
+            .project-meta {
+                padding: 18px;
+            }
+
+            .contact-section {
+                padding: 80px 0 45px;
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- NAVIGATION -->
+        <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#160b12]/85 backdrop-blur-md">
+            <nav class="section-shell flex h-[68px] items-center justify-between">
+
+                <a href="#home"
+                    class="text-sm font-bold tracking-[.16em] text-blush transition-opacity hover:opacity-70">
+                    My<span class="text-cream">Portfolio</span>
+                </a>
+
+                <div class="hidden items-center gap-8 text-[10px] uppercase tracking-[.16em] text-cream/120 sm:flex">
+                    <a v-for="item in navigation" :key="item.label" :href="item.href" class="nav-link">
+                        {{ item.label }}
+                    </a>
+                </div>
+
+
+
+            </nav>
+        </header>
+
+        <main>
+
+            <!-- HOME / HERO -->
+            <section id="home" class="hero pt-[68px]">
+
+                <div
+                    class="hero-word font-['Barlow_Condensed'] font-light tracking-[-0.035em] scale-x-90 text-[#e99591]">
+                    SHEILA MAE
+                </div>
+
+                <p class="hero-tagline text-2xl md:text-3xl lg:text-4xl leading-tight">
+                    Thoughtful<br>
+                    design meets<br>
+                    clean code.
+                </p>
+                <div v-if="!portraitMissing" @error="portraitMissing = true"
+                    class="hero-person bg-[url('sheila.png')] bg-center bg-cover w-[600px] h-[600px]"
+                    :style="{ transform: `translate3d(-50%, ${parallaxY}px, 0)` }">
+                    <!-- <img v-if="!portraitMissing" src="sheila.png" alt="Portrait of Sheila Mae Antonio"
+                        class="w-[450px] max-w-none h-auto object-contain md:w-[520px] lg:w-[900px]"
+                        @error="portraitMissing = true"> -->
+                </div>
+                <div class="hero-bio w-[300px]">
+                    <div>
+                        <p class="text-lg font-bold">SHEILA MAE B. ANTONIO</p>
+                        <p class="text-xs">Full Stack Web Developer</p>
+                    </div>
+                    <p class="mt-3">
+                        I build thoughtful digital experiences by bringing design and technology together.
+                    </p>
+                </div>
+
+                <div class="hero-bottomline">
+                    <span>Based in the Philippines</span>
+                    <a href="#about" class="text-black transition-colors hover:text-blush">
+                        Scroll to explore ↓
+                    </a>
+                    <span>Available for opportunities</span>
+                </div>
+
+            </section>
+
+            <!-- ABOUT -->
+
+            <section id="about"
+                class="relative overflow-hidden bg-[#4F183C] text-[#f5eeee] px-6 md:px-12 lg:px-20 py-5 md:py-36">
+
+                <!-- Background Decoration -->
+                <div
+                    class="absolute -right-40 top-10 w-[500px] h-[500px] rounded-full bg-[#e99a9e]/[0.035] blur-[130px] pointer-events-none">
+                </div>
+
+                <div class="max-w-7xl mx-auto relative">
+
+                    <!-- Top Label -->
+                    <div class="flex items-center justify-between border-b border-white/10 pb-6">
+
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-px bg-[#e99a9e]"></span>
+                            <p class="text-[#e99a9e] text-[10px] md:text-xs tracking-[0.3em] uppercase">
+                                A Little Introduction
+                            </p>
+                        </div>
+
+                        
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="grid grid-cols-1 lg:grid-cols-[0.55fr_2fr] gap-12 lg:gap-16 pt-16 md:pt-24 pb-20">
+
+                        <!-- Left Side -->
+                        <div class="hidden lg:flex flex-col justify-between">
+
+                            <div>
+
+                               
+                            </div>
+
+                            <div class="flex items-center gap-3">
+
+                                <span class="text-[10px] tracking-[0.2em] text-[#8e8088] uppercase">
+
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Right Side -->
+                        <div>
+
+                            <!-- Main Heading -->
+                            <h2
+                                class="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[76px] leading-[1.15] font-light tracking-[-0.055em]">
+
+                                I enjoy turning ideas into
+                                <span class="text-[#e99a9e]">
+                                    useful experiences
+                                </span>
+                                through thoughtful design and code.
+
+                            </h2>
+
+                            <!-- Description -->
+                            <div class="flex justify-start md:justify-end mt-12 md:mt-16">
+
+                                <div class="w-full md:w-[58%] md:border-l border-white/10 md:pl-7">
+
+                                    <p class="text-[#a69ba1] text-sm md:text-[15px] leading-8">
+                                        I'm a Full Stack Developer interested in building clean, responsive, and
+                                        user-friendly websites. I enjoy learning how things work, solving problems, and
+                                        creating digital experiences that feel simple and intuitive.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom Decorative Footer -->
+                    <div class="">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+                            <div class="flex items-center gap-4">
+
+                                <span class="text-[10px] tracking-[0.22em] text-[#a69ba1] uppercase">
+                                    Design
+                                </span>
+                                <span class="h-px flex-1 bg-white/10"></span>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+
+                                <span class="text-[10px] tracking-[0.22em] text-[#a69ba1] uppercase">
+                                    Development
+                                </span>
+                                <span class="h-px flex-1 bg-white/10"></span>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+
+                                <span class="text-[10px] tracking-[0.22em] text-[#a69ba1] uppercase">
+                                    Creativity
+                                </span>
+                                <span class="h-px flex-1 bg-white/10"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SKILLS -->
+
+
+            <section id="skills"
+                class="relative isolate overflow-hidden bg-[#100b0e] text-[#f5eeee] px-6 md:px-12 lg:px-20 py-10 md:py-36">
+
+                <!-- Background Decorations -->
+                <div
+                    class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-[#e99a9e]/[0.045] blur-[120px] pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#e99a9e]/[0.025] blur-[100px] pointer-events-none">
+                </div>
+
+                <div class="relative max-w-7xl mx-auto">
+
+                    <!-- Header -->
+                    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-10 mb-16 md:mb-20">
+
+                        <div>
+                            <div class="flex items-center gap-3 mb-7">
+                                <span class="w-8 h-px bg-[#e99a9e]"></span>
+                                <p class="text-[#e99a9e] text-xs tracking-[0.3em] uppercase">
+                                    What I work with
+                                </p>
+                            </div>
+
+                            <h2
+                                class="text-7xl md:text-8xl lg:text-[110px] font-light tracking-[-0.07em] leading-[0.9]">
+                                My Skills<span class="text-[#e99a9e]">.</span>
+                            </h2>
+                        </div>
+
+                        <div class="flex items-center gap-5 md:mb-3">
+                            <div class="hidden md:block w-px h-16 bg-white/15"></div>
+
+                            <p class="text-[#a69ba1] text-sm leading-7 max-w-[260px]">
+                                Tools and technologies I use to bring ideas to life.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Main Skills Panel -->
+                    <div class="relative border border-white/10 bg-white/[0.015]">
+
+                        <!-- Panel Top -->
+                        <div class="flex items-center justify-between px-6 md:px-9 py-5 border-b border-white/10">
+
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#e99a9e]"></span>
+                                <span class="text-[10px] tracking-[0.25em] uppercase text-[#a69ba1]">
+                                    My skill set
+                                </span>
+                            </div>
+
+                            <span class="text-[10px] tracking-[0.2em] text-[#71646c]">
+                                03 CATEGORIES
+                            </span>
+
+                        </div>
+
+                        <!-- Skill 01 -->
+                        <div
+                            class="group relative grid grid-cols-1 md:grid-cols-[100px_1fr_1.5fr] gap-6 md:gap-10 px-6 md:px-9 py-10 md:py-12 border-b border-white/10 hover:bg-[#e99a9e]/[0.025] transition-all duration-500">
+
+                            <!-- Number -->
+                            <div class="flex items-center md:items-start gap-3">
+                                <span
+                                    class="text-4xl md:text-5xl font-extralight text-white/10 group-hover:text-[#e99a9e]/50 transition-colors duration-500">
+                                    01
+                                </span>
+                                <span class="md:hidden text-[10px] tracking-[0.2em] text-[#e99a9e] uppercase">
+                                    Frontend
+                                </span>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="hidden md:flex flex-col justify-center">
+                                <span class="text-[10px] text-[#e99a9e] tracking-[0.2em] mb-3">
+                                    CATEGORY
+                                </span>
+                                <h3 class="text-sm tracking-[0.2em] uppercase text-[#d5cbd0]">
+                                    Frontend
+                                </h3>
+                                <div class="w-8 h-px bg-[#e99a9e]/50 mt-5"></div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-3 md:items-center md:pl-10 md:border-l border-white/10">
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    HTML5
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    CSS3
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    JavaScript
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Skill 02 -->
+                        <div
+                            class="group relative grid grid-cols-1 md:grid-cols-[100px_1fr_1.5fr] gap-6 md:gap-10 px-6 md:px-9 py-10 md:py-12 border-b border-white/10 hover:bg-[#e99a9e]/[0.025] transition-all duration-500">
+
+                            <!-- Number -->
+                            <div class="flex items-center md:items-start gap-3">
+                                <span
+                                    class="text-4xl md:text-5xl font-extralight text-white/10 group-hover:text-[#e99a9e]/50 transition-colors duration-500">
+                                    02
+                                </span>
+                                <span class="md:hidden text-[10px] tracking-[0.2em] text-[#e99a9e] uppercase">
+                                    Frameworks & Styling
+                                </span>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="hidden md:flex flex-col justify-center">
+                                <span class="text-[10px] text-[#e99a9e] tracking-[0.2em] mb-3">
+                                    CATEGORY
+                                </span>
+                                <h3 class="text-sm tracking-[0.16em] uppercase text-[#d5cbd0]">
+                                    Frameworks & Styling
+                                </h3>
+                                <div class="w-8 h-px bg-[#e99a9e]/50 mt-5"></div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-3 md:items-center md:pl-10 md:border-l border-white/10">
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Tailwind CSS
+                                </span>
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Figma
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Vue.js
+                                </span>
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    React.js
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Skill 03 -->
+                        <div
+                            class="group relative grid grid-cols-1 md:grid-cols-[100px_1fr_1.5fr] gap-6 md:gap-10 px-6 md:px-9 py-10 md:py-12 hover:bg-[#e99a9e]/[0.025] transition-all duration-500">
+
+                            <!-- Number -->
+                            <div class="flex items-center md:items-start gap-3">
+                                <span
+                                    class="text-4xl md:text-5xl font-extralight text-white/10 group-hover:text-[#e99a9e]/50 transition-colors duration-500">
+                                    03
+                                </span>
+                                <span class="md:hidden text-[10px] tracking-[0.2em] text-[#e99a9e] uppercase">
+                                    Tools & Workflow
+                                </span>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="hidden md:flex flex-col justify-center">
+                                <span class="text-[10px] text-[#e99a9e] tracking-[0.2em] mb-3">
+                                    CATEGORY
+                                </span>
+                                <h3 class="text-sm tracking-[0.16em] uppercase text-[#d5cbd0]">
+                                    Tools & Workflow
+                                </h3>
+                                <div class="w-8 h-px bg-[#e99a9e]/50 mt-5"></div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-3 md:items-center md:pl-10 md:border-l border-white/10">
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Git
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    GitHub
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Responsive Design
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    UI / UX
+                                </span>
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Vercel
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Skill 04 -->
+                        <div
+                            class="group relative grid grid-cols-1 md:grid-cols-[100px_1fr_1.5fr] gap-6 md:gap-10 px-6 md:px-9 py-10 md:py-12 hover:bg-[#e99a9e]/[0.025] transition-all duration-500">
+
+                            <!-- Number -->
+                            <div class="flex items-center md:items-start gap-3">
+                                <span
+                                    class="text-4xl md:text-5xl font-extralight text-white/10 group-hover:text-[#e99a9e]/50 transition-colors duration-500">
+                                    04
+                                </span>
+                                <span class="md:hidden text-[10px] tracking-[0.2em] text-[#e99a9e] uppercase">
+                                    BACKEND
+                                </span>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="hidden md:flex flex-col justify-center">
+                                <span class="text-[10px] text-[#e99a9e] tracking-[0.2em] mb-3">
+                                    CATEGORY
+                                </span>
+                                <h3 class="text-sm tracking-[0.16em] uppercase text-[#d5cbd0]">
+                                    BACKEND
+                                </h3>
+                                <div class="w-8 h-px bg-[#e99a9e]/50 mt-5"></div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-3 md:items-center md:pl-10 md:border-l border-white/10">
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Node.js
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Express.js
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    REST API (GET, POST, PUT)
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    JSON data handling
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Skill 05 -->
+                        <div
+                            class="group relative grid grid-cols-1 md:grid-cols-[100px_1fr_1.5fr] gap-6 md:gap-10 px-6 md:px-9 py-10 md:py-12 hover:bg-[#e99a9e]/[0.025] transition-all duration-500">
+
+                            <!-- Number -->
+                            <div class="flex items-center md:items-start gap-3">
+                                <span
+                                    class="text-4xl md:text-5xl font-extralight text-white/10 group-hover:text-[#e99a9e]/50 transition-colors duration-500">
+                                    05
+                                </span>
+                                <span class="md:hidden text-[10px] tracking-[0.2em] text-[#e99a9e] uppercase">
+                                    Database & Data Management
+                                </span>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="hidden md:flex flex-col justify-center">
+                                <span class="text-[10px] text-[#e99a9e] tracking-[0.2em] mb-3">
+                                    CATEGORY
+                                </span>
+                                <h3 class="text-sm tracking-[0.16em] uppercase text-[#d5cbd0]">
+                                    Database & Data Management
+                                </h3>
+                                <div class="w-8 h-px bg-[#e99a9e]/50 mt-5"></div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-3 md:items-center md:pl-10 md:border-l border-white/10">
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    Relational Database
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    CRUD Operations
+                                </span>
+
+                                <span
+                                    class="px-5 py-3.5 bg-[#1b1419] border border-white/10 text-sm text-[#e8dfe2] hover:bg-[#e99a9e] hover:text-[#100b0e] hover:border-[#e99a9e] hover:-translate-y-1 transition-all duration-300">
+                                    File System (Node.js)
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Panel Bottom -->
+                        <div
+                            class="flex items-center justify-between px-6 md:px-9 py-5 border-t border-white/10 bg-white/[0.015]">
+
+                            <span class="text-[9px] tracking-[0.25em] text-[#71646c] uppercase">
+                                Skills & Technologies
+                            </span>
+
+                            <div class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#e99a9e]"></span>
+                                <span class="text-[9px] tracking-[0.2em] text-[#a69ba1] uppercase">
+                                    Always learning
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PROJECTS -->
+            <section id="projects" class="projects-section">
+                <div class="section-shell">
+                    <div class="mb-14 flex items-end justify-between gap-5">
+                        <div>
+                            <p class="eyebrow section-kicker reveal">Selected work</p>
+                            <h2 class="section-title mt-5 reveal delay-1">My Projects<span class="text-blush">.</span></h2>
+                        </div>
+                        <p class="hidden max-w-[270px] pb-2 text-xs leading-6 text-muted sm:block">
+                            From practical booking and shopping flows to small games built for the joy of it.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-7 md:gap-8">
+                        <article v-for="(project,index) in projects" :key="project.url || project.img"
+                            class="project-card reveal" :class="index % 2 ? 'delay-1' : ''">
+                            <div class="project-visual">
+                                <img class="project-image" :src="project.img" :alt="`${project.name} preview`" loading="lazy">
+                            </div>
+                            <div class="project-meta">
+                                <div class="mb-4 flex w-full items-start justify-between gap-3">
+                                    <div>
+                                        <p class="eyebrow text-muted">0{{ index + 1 }} / {{ project.category }}</p>
+                                        <h3 class="mt-3 text-2xl font-medium tracking-tight text-cream">{{ project.name }}</h3>
+                                    </div>
+                                    <a v-if="project.url" :href="project.url" target="_blank" rel="noopener noreferrer"
+                                        :aria-label="`Open ${project.name}`" class="text-xl text-blush">↗</a>
+                                </div>
+                                <p class="mb-6 max-w-md text-sm leading-7 text-muted">{{ project.description }}</p>
+                                <div class="mb-2 flex flex-wrap gap-2">
+                                    <span v-for="tech in project.stack" :key="tech"
+                                        class="border border-white/15 px-2.5 py-1.5 text-[9px] uppercase tracking-wider text-cream/65">
+                                        {{ tech }}
+                                    </span>
+                                </div>
+                                <a v-if="project.url" :href="project.url" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    Explore this build <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <!-- CONTACT -->
+            <section id="contact" class="contact-section">
+                <div class="section-shell">
+                    <p class="eyebrow reveal">OPEN TO WHAT'S NEXT</p>
+                    <h2 class="contact-title mt-8 reveal delay-1">
+                        Let's turn a good<br>
+                        question into<br>
+                        <em>something useful.</em>
+                    </h2>
+                    <div class="mt-12 flex flex-col justify-between gap-8 border-b border-[#210e19]/25 pb-12 sm:flex-row sm:items-end">
+                        <div>
+                            <p class="max-w-lg text-sm leading-7 text-[#4e3035]">
+                                My projects start with everyday questions: how do you book a ride, find the right gift, or make a quick game feel fun? I'm open to thoughtful opportunities, creative collaborations, and honest feedback on my work. Tell me what you're building.
+                            </p>
+                            <a href="mailto:sheilabarrete02@gmail.com"
+                                class="mt-6 inline-flex items-center gap-3 border-b border-[#210e19] pb-2 text-xs font-bold uppercase tracking-[.15em] transition-all hover:gap-5">
+                                Tell me what you're building <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-2 gap-x-10 gap-y-2 sm:min-w-[260px]">
+                            <template v-for="social in socials" :key="social.label">
+                                <a v-if="social.url" :href="social.url" :target="social.external ? '_blank' : null"
+                                    :rel="social.external ? 'noopener noreferrer' : null" class="social-link">
+                                    {{ social.label }} <span aria-hidden="true">↗</span>
+                                </a>
+                                <span v-else class="py-[10px] text-[11px] text-[#704e52]/65">
+                                    {{ social.label }} · Coming soon
+                                </span>
+                            </template>
+                        </div>
+                    </div>
+                    <footer class="flex flex-col justify-between gap-3 pt-6 text-[9px] uppercase tracking-[.15em] text-[#704e52] sm:flex-row">
+                        <span>&copy; {{ new Date().getFullYear() }} Sheila Mae Antonio</span>
+                        <span>Designed with purpose. Developed with passion.</span>
+                        <a href="#home" class="transition-opacity hover:opacity-60">Back to top ↑</a>
+                    </footer>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- VUE APPLICATION -->
+    <script>
+        const { createApp } = Vue;
+
+        Vue.createApp({
+
+            data() {
+                return {
+
+                    parallaxY: 0,
+                    portraitMissing: false,
+
+                    // NAVIGATION
+                    navigation: [
+                        { label: 'Home', href: '#home' },
+                        { label: 'About', href: '#about' },
+                        { label: 'Skills', href: '#skills' },
+                        { label: 'Projects', href: '#projects' },
+                        { label: 'Contact', href: '#contact' }
+                    ],
+
+                    // SKILLS
+                    skills: {
+                        frontend: [
+                            'HTML5',
+                            'CSS3',
+                            'JavaScript'
+                        ],
+
+                        frameworks: [
+                            'Tailwind CSS',
+                            'Vue.js'
+                        ],
+
+                        tools: [
+                            'Git',
+                            'GitHub',
+                            'Responsive Design',
+                            'UI / UX'
+                        ]
+                    },
+
+                    // PROJECTS
+                    projects: [
+                        {
+                            name: 'Car Rental Website',
+                            category: 'Web application',
+                            type: 'rental',
+                            img: 'car-rental.png',
+                            url: 'https://car-rental-rust-sigma.vercel.app/',
+
+                            description:
+                                'A car rental website concept focused on browsing vehicles, viewing details, and completing a clear booking flow.',
+
+                            stack: [
+                                'HTML',
+                                'CSS',
+                                'JavaScript',
+                                'Vue.js'
+                            ]
+
+                            // Add your deployed project URL here.
+                        },
+                        {
+                            name: 'E-commerce Website',
+                            category: 'Web Application',
+                            type: 'shop',
+                            img: 'ecommerce.png',
+                            url: 'https://e-commerce-pink-theta-47.vercel.app/',
+
+                            description:
+                                'An online shopping platform where users can browse products, add items to their cart, and place orders easily.',
+
+                            stack: [
+                                'HTML',
+                                'Tailwind CSS',
+                                'JavaScript',
+                                'Vue.js'
+                            ]
+
+                            // Add your deployed project URL here.
+                        },
+                        {
+                            name: 'Maison de Fleur | Floral Shop',
+                            category: 'Web Application',
+                            type: 'shop',
+                            img: 'flower.png',
+                            url: 'https://maison-de-fleur-ym7k.vercel.app/',
+
+                            description:
+                                'A floral boutique offering beautiful fresh flowers and thoughtfully crafted bouquets for lifes special moments.',
+
+                            stack: [
+                                'HTML',
+                                'Tailwind CSS',
+                                'JavaScript',
+                                'Vue.js'
+                            ]
+
+                            // Add your deployed project URL here.
+                        },
+                        {
+                            name: 'Educational Website',
+                            category: 'Web Application',
+                            type: 'intern',
+                            img: 'intern.png',
+                            url: 'https://snap-intern.vercel.app/',
+
+                            description:
+                                'An interactive learning platform that provides educational resources, activities, and quizzes to support students learning experiences.',
+
+                            stack: [
+                                'HTML',
+                                'Tailwind CSS',
+                                'JavaScript',
+                                'Vue.js'
+                            ]
+
+                            // Add your deployed project URL here.
+                        },
+                        {
+                            name: 'Tic-Tac-Toe Game',
+                            category: 'Web Game',
+                            type: 'game',
+                            img: 'tictoctoe.png',
+                            url: 'https://my-first-project-ruddy-iota.vercel.app/',
+
+                            description:
+                                'An interactive two-player game where players compete to get three marks in a row on a 3×3 grid.',
+
+                            stack: [
+                                'HTML',
+                                'Tailwind CSS',
+                                'JavaScript',
+                                'Vue.js'
+                            ]
+
+                            // Add your deployed project URL here.
+                        },
+                        {
+                            name: 'Guess The Word Game',
+                            category: 'Web Game',
+                            type: 'game',
+                            img: 'guess.png',
+                            url: 'https://guess-the-word-eight-wheat.vercel.app/',
+
+                            description:
+                                'Challenge your vocabulary and test your guessing skills by uncovering hidden words through fun clues and hints!',
+
+                            stack: [
+                                'HTML',
+                                'Tailwind CSS',
+                                'JavaScript',
+                                'Vue.js'
+                            ]
+
+                            // Add your deployed project URL here.
+                        },
+                        {
+                            name: 'Calculator',
+                            category: 'Web Application',
+                            type: 'game',
+                            img: 'calculator.png',
+                            url: 'https://guess-the-word-do29.vercel.app/',
+
+                            description:
+                                'A simple and interactive calculator for performing quick and accurate mathematical operations.',
+
+                            stack: [
+                                'HTML',
+                                'Tailwind CSS',
+                                'JavaScript',
+                                'Vue.js'
+                            ]
+
+                            // Add your deployed project URL here.
+                        },
+                    ],
+
+                    // SOCIAL LINKS
+                    socials: [
+                        {
+                            label: 'GitHub',
+                            url: 'https://github.com/sheilaAntonio02',
+                            external: true
+                        },
+
+                        {
+                            label: 'LinkedIn',
+                            url: 'https://www.linkedin.com/in/sheila-mae-antonio-052313441/',
+                            external: true
+                        },
+
+                        {
+                            label: 'Gmail',
+                            url: 'mailto:sheilabarrete02@gmail.com',
+                            external: false
+                        },
+
+                        {
+                            label: 'Upwork',
+                            url: '',
+                            external: true
+                        }
+                    ],
+
+                    revealObserver: null
+
+                };
+            },
+
+            // LIFECYCLE
+            mounted() {
+
+                this.handleScroll();
+
+                window.addEventListener(
+                    'scroll',
+                    this.handleScroll,
+                    { passive: true }
+                );
+
+                // SCROLL REVEAL ANIMATION
+                if (
+                    'IntersectionObserver' in window &&
+                    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ) {
+
+                    this.revealObserver = new IntersectionObserver(
+                        (entries) => {
+
+                            entries.forEach((entry) => {
+
+                                if (entry.isIntersecting) {
+
+                                    entry.target.classList.add('is-visible');
+
+                                    this.revealObserver.unobserve(entry.target);
+
+                                }
+
+                            });
+
+                        },
+                        {
+                            threshold: 0.12
+                        }
+                    );
+
+                    document.querySelectorAll('.reveal').forEach((element) => {
+
+                        this.revealObserver.observe(element);
+
+                    });
+
+                } else {
+
+                    document.querySelectorAll('.reveal').forEach((element) => {
+                        element.classList.add('is-visible');
+                    });
+
+                }
+
+            },
+
+            beforeUnmount() {
+
+                window.removeEventListener(
+                    'scroll',
+                    this.handleScroll
+                );
+
+                if (this.revealObserver) {
+                    this.revealObserver.disconnect();
+                }
+
+            },
+
+            // METHODS
+            methods: {
+
+                // PARALLAX EFFECT
+                handleScroll() {
+
+                    if (
+                        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ) {
+                        return;
+                    }
+
+                    const scrollPosition = window.scrollY || 0;
+
+                    this.parallaxY = Math.min(
+                        scrollPosition * 0.10,
+                        75
+                    );
+
+                }
+
+            }
+
+        }).mount('#app');
+    </script>
+
+</body>
+
+</html>
