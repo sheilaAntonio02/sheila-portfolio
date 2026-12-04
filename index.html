@@ -329,14 +329,15 @@
         .project-link:hover { gap: 14px; }
 
         /* CONTACT */
-        .contact-section { background: #e99591; color: #210e19; padding: 105px 0 70px; }
+        .contact-section { background: radial-gradient(ellipse at 50% 48%, #492034 0%, #2b1421 38%, #1a0d15 75%); color: #eee5e1; padding: 105px 0 70px; }
+        .contact-section .eyebrow { color: #e99591; }
         .contact-title { max-width: 950px; font-size: clamp(3rem, 8vw, 7.5rem); line-height: .93; letter-spacing: -.075em; }
-        .contact-title em { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+        .contact-title em { color: #e99591; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
         .social-link {
-            display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(33, 14, 25, .35);
+            display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(238, 229, 225, .35);
             padding: 10px 0; font-size: 11px; transition: opacity .25s ease, border-color .25s ease;
         }
-        .social-link:hover { opacity: .65; border-color: #210e19; }
+        .social-link:hover { opacity: .8; border-color: #e99591; }
 
         @media (max-width:700px) {
             .project-card { grid-template-columns: 1fr; min-height: 0; }
@@ -1033,13 +1034,13 @@
                         question into<br>
                         <em>something useful.</em>
                     </h2>
-                    <div class="mt-12 flex flex-col justify-between gap-8 border-b border-[#210e19]/25 pb-12 sm:flex-row sm:items-end">
+                    <div class="mt-12 flex flex-col justify-between gap-8 border-b border-white/15 pb-12 sm:flex-row sm:items-end">
                         <div>
-                            <p class="max-w-lg text-sm leading-7 text-[#4e3035]">
+                            <p class="max-w-lg text-sm leading-7 text-[#d4c4c6]">
                                 My projects start with everyday questions: how do you book a ride, find the right gift, or make a quick game feel fun? I'm open to thoughtful opportunities, creative collaborations, and honest feedback on my work. Tell me what you're building.
                             </p>
                             <a href="mailto:sheilabarrete02@gmail.com"
-                                class="mt-6 inline-flex items-center gap-3 border-b border-[#210e19] pb-2 text-xs font-bold uppercase tracking-[.15em] transition-all hover:gap-5">
+                                class="mt-6 inline-flex items-center gap-3 border-b border-[#eee5e1] pb-2 text-xs font-bold uppercase tracking-[.15em] transition-all hover:gap-5">
                                 Tell me what you're building <span aria-hidden="true">↗</span>
                             </a>
                         </div>
@@ -1049,13 +1050,13 @@
                                     :rel="social.external ? 'noopener noreferrer' : null" class="social-link">
                                     {{ social.label }} <span aria-hidden="true">↗</span>
                                 </a>
-                                <span v-else class="py-[10px] text-[11px] text-[#704e52]/65">
+                                <span v-else class="py-[10px] text-[11px] text-[#d4c4c6]/65">
                                     {{ social.label }} · Coming soon
                                 </span>
                             </template>
                         </div>
                     </div>
-                    <footer class="flex flex-col justify-between gap-3 pt-6 text-[9px] uppercase tracking-[.15em] text-[#704e52] sm:flex-row">
+                    <footer class="flex flex-col justify-between gap-3 pt-6 text-[9px] uppercase tracking-[.15em] text-[#b7a6ae] sm:flex-row">
                         <span>&copy; {{ new Date().getFullYear() }} Sheila Mae Antonio</span>
                         <span>Designed with purpose. Developed with passion.</span>
                         <a href="#home" class="transition-opacity hover:opacity-60">Back to top ↑</a>
